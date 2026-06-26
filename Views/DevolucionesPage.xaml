@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AlmacenesPorAhi.ViewModels"
+             xmlns:models="clr-namespace:AlmacenesPorAhi.Models"
+             x:Class="AlmacenesPorAhi.Views.DevolucionesPage"
+             Title="Devoluciones"
+             BackgroundColor="#110C01">
+
+    <ContentPage.BindingContext>
+        <vm:DevolucionesViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="0">
+
+            <!-- ═══ FORMULARIO NUEVA DEVOLUCIÓN ═══ -->
+            <Label Text="Nueva devolución"
+                   FontSize="16" FontAttributes="Bold"
+                   TextColor="#F0D9A0" Margin="0,8,0,12"/>
+
+            <Frame BackgroundColor="#1A1403" CornerRadius="14"
+                   Padding="16" HasShadow="False" BorderColor="#2E2005">
+                <VerticalStackLayout Spacing="0">
+
+                    <!-- boleta -->
+                    <Label Text="N° Boleta / Factura" FontSize="12"
+                           TextColor="#8A7040" Margin="0,0,0,6"/>
+                    <Frame BackgroundColor="#110C01" CornerRadius="8"
+                           Padding="12,8" HasShadow="False" BorderColor="#3A2C0A">
+                        <Entry Text="{Binding NumeroBoleta}"
+                               Placeholder="Ej: 0023451"
+                               PlaceholderColor="#3A2C0A"
+                               TextColor="#F0D9A0"
+                               Keyboard="Numeric"
+                               BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <!-- producto -->
+                    <Label Text="Producto a devolver" FontSize="12"
+                           TextColor="#8A7040" Margin="0,14,0,6"/>
+                    <Frame BackgroundColor="#110C01" CornerRadius="8"
+                           Padding="12,4" HasShadow="False" BorderColor="#3A2C0A">
+                        <Picker ItemsSource="{Binding Productos}"
+                                SelectedItem="{Binding ProductoSeleccionado}"
+                                ItemDisplayBinding="{Binding Nombre}"
+                                Title="Seleccionar producto..."
+                                TitleColor="#3A2C0A"
+                                TextColor="#F0D9A0"
+                                BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <!-- motivo -->
+                    <Label Text="Motivo de devolución" FontSize="12"
+                           TextColor="#8A7040" Margin="0,14,0,6"/>
+                    <Frame BackgroundColor="#110C01" CornerRadius="8"
+                           Padding="12,4" HasShadow="False" BorderColor="#3A2C0A">
+                        <Picker ItemsSource="{Binding Motivos}"
+                                SelectedItem="{Binding MotivoSeleccionado}"
+                                Title="Seleccionar motivo..."
+                                TitleColor="#3A2C0A"
+                                TextColor="#F0D9A0"
+                                BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <!-- compensación -->
+                    <Label Text="Tipo de compensación" FontSize="12"
+                           TextColor="#8A7040" Margin="0,14,0,6"/>
+                    <Frame BackgroundColor="#110C01" CornerRadius="8"
+                           Padding="12,4" HasShadow="False" BorderColor="#3A2C0A">
+                        <Picker ItemsSource="{Binding Compensaciones}"
+                                Title="Seleccionar..."
+                                TitleColor="#3A2C0A"
+                                TextColor="#F0D9A0"
+                                BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <!-- monto -->
+                    <Label Text="Monto a reembolsar ($)" FontSize="12"
+                           TextColor="#8A7040" Margin="0,14,0,6"/>
+                    <Frame BackgroundColor="#110C01" CornerRadius="8"
+                           Padding="12,8" HasShadow="False" BorderColor="#3A2C0A">
+                        <Entry Text="{Binding Monto}"
+                               Placeholder="Se autocompleta con el precio"
+                               PlaceholderColor="#3A2C0A"
+                               TextColor="#F0D9A0"
+                               Keyboard="Numeric"
+                               BackgroundColor="Transparent"/>
+                    </Frame>
+
+                    <!-- mensaje feedback -->
+                    <Label Text="{Binding MensajeFormulario}"
+                           FontSize="13" TextColor="#F59E0B"
+                           HorizontalOptions="Center"
+                           Margin="0,12,0,0"
+                           IsVisible="{Binding MensajeFormulario, Converter={StaticResource StringNotEmptyConverter}}"/>
+
+                    <!-- botón registrar -->
+                    <Button Text="Registrar devolución"
+                            Command="{Binding RegistrarCommand}"
+                            BackgroundColor="#C07B10"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="50"
+                            Margin="0,18,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ═══ HISTORIAL ═══ -->
+            <Label Text="Historial de devoluciones"
+                   FontSize="16" FontAttributes="Bold"
+                   TextColor="#F0D9A0" Margin="0,24,0,12"/>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Devoluciones}" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Devolucion">
+                        <Frame BackgroundColor="#1A1403" CornerRadius="12"
+                               Padding="14" HasShadow="False" BorderColor="#2E2005">
+                            <Grid RowDefinitions="Auto,Auto,Auto">
+                                <!-- cabecera -->
+                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding Id, StringFormat='DEV-{0:D4}'}"
+                                           FontSize="12" TextColor="#3A2C0A"/>
+                                    <Frame Grid.Column="1"
+                                           BackgroundColor="#2E1E00" CornerRadius="6"
+                                           Padding="6,3" HasShadow="False" BorderColor="Transparent">
+                                        <Label Text="{Binding EstadoTexto}"
+                                               FontSize="11" TextColor="#F59E0B"/>
+                                    </Frame>
+                                </Grid>
+                                <!-- producto y motivo -->
+                                <VerticalStackLayout Grid.Row="1" Margin="0,6,0,0" Spacing="2">
+                                    <Label Text="{Binding Producto.Nombre}"
+                                           FontSize="14" FontAttributes="Bold"
+                                           TextColor="#F0D9A0"/>
+                                    <Label FontSize="12" TextColor="#5A4020">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding MotivoDevolucion}"/>
+                                                <Span Text=" · "/>
+                                                <Span Text="{Binding CompensacionTexto}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <!-- footer con monto y botón -->
+                                <Grid Grid.Row="2" ColumnDefinitions="*,Auto"
+                                      Margin="0,10,0,0"
+                                      Padding="0,10,0,0">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding MontoReembolso, StringFormat='${0:N0}'}"
+                                           FontSize="15" FontAttributes="Bold"
+                                           TextColor="#F59E0B" VerticalOptions="Center"/>
+                                    <Button Grid.Column="1"
+                                            Text="Procesar"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:DevolucionesViewModel}}, Path=ProcesarCommand}"
+                                            CommandParameter="{Binding .}"
+                                            BackgroundColor="Transparent"
+                                            BorderColor="#3A2C0A" BorderWidth="0.5"
+                                            TextColor="#8A7040"
+                                            CornerRadius="7"
+                                            FontSize="12"
+                                            HeightRequest="34"
+                                            Padding="12,0"/>
+                                </Grid>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

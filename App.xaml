@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:AlmacenesPorAhi.Converters"
+             x:Class="AlmacenesPorAhi.App">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Converters globales -->
+            <conv:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+
+            <!-- Colores base -->
+            <Color x:Key="BgPrimary">#0A0E1A</Color>
+            <Color x:Key="BgCard">#111627</Color>
+            <Color x:Key="Acento">#00C896</Color>
+            <Color x:Key="TextoPrimario">#E8EBF0</Color>
+            <Color x:Key="TextoSecundario">#5A6480</Color>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

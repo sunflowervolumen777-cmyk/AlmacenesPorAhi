@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AlmacenesPorAhi.ViewModels"
+             x:Class="AlmacenesPorAhi.Views.LoginPage"
+             Title="Iniciar sesión"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#12103A">
+
+    <ContentPage.BindingContext>
+        <vm:LoginViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32,60,32,32" Spacing="0">
+
+            <!-- Logo -->
+            <Frame BackgroundColor="#2A2570" CornerRadius="20"
+                   Padding="0" WidthRequest="72" HeightRequest="72"
+                   HorizontalOptions="Center" HasShadow="False">
+                <Label Text="📦" FontSize="34" HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </Frame>
+
+            <Label Text="Almacenes Por Ahí"
+                   FontSize="22" FontAttributes="Bold"
+                   TextColor="#E2E0FF" HorizontalOptions="Center"
+                   Margin="0,14,0,4"/>
+            <Label Text="Sistema de Gestión Móvil"
+                   FontSize="13" TextColor="#6B67B0"
+                   HorizontalOptions="Center" Margin="0,0,0,40"/>
+
+            <!-- Correo -->
+            <Label Text="Correo electrónico" FontSize="12"
+                   TextColor="#9896CC" Margin="0,0,0,6"/>
+            <Frame BackgroundColor="#0E0C2E" CornerRadius="10"
+                   Padding="14,10" HasShadow="False"
+                   BorderColor="#2E2980">
+                <Entry Text="{Binding Email}"
+                       Placeholder="empleado@almacenes.cl"
+                       PlaceholderColor="#3D3A70"
+                       TextColor="#E2E0FF"
+                       Keyboard="Email"
+                       BackgroundColor="Transparent"/>
+            </Frame>
+
+            <!-- Contraseña -->
+            <Label Text="Contraseña" FontSize="12"
+                   TextColor="#9896CC" Margin="0,16,0,6"/>
+            <Frame BackgroundColor="#0E0C2E" CornerRadius="10"
+                   Padding="14,10" HasShadow="False"
+                   BorderColor="#2E2980">
+                <Entry Text="{Binding Password}"
+                       Placeholder="••••••••"
+                       PlaceholderColor="#3D3A70"
+                       TextColor="#E2E0FF"
+                       IsPassword="True"
+                       BackgroundColor="Transparent"/>
+            </Frame>
+
+            <!-- Error -->
+            <Label Text="{Binding MensajeError}"
+                   TextColor="#F87171" FontSize="13"
+                   HorizontalOptions="Center"
+                   Margin="0,12,0,0"
+                   IsVisible="{Binding MensajeError, Converter={StaticResource StringNotEmptyConverter}}"/>
+
+            <!-- Botón -->
+            <Button Text="Ingresar al sistema"
+                    Command="{Binding LoginCommand}"
+                    BackgroundColor="#4C46D4"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Margin="0,28,0,0"/>
+
+            <!-- Loader -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               Color="#7B75FF"
+                               Margin="0,16,0,0"
+                               HorizontalOptions="Center"/>
+
+            <Label Text="Test: admin@almacenes.cl - 1234"
+                   FontSize="11" TextColor="#3D3A70"
+                   HorizontalOptions="Center" Margin="0,20,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

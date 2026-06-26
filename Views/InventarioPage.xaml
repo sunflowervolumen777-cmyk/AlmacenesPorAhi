@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:AlmacenesPorAhi.ViewModels"
+             xmlns:models="clr-namespace:AlmacenesPorAhi.Models"
+             x:Class="AlmacenesPorAhi.Views.InventarioPage"
+             Title="Inventario"
+             BackgroundColor="#08131F">
+
+    <ContentPage.BindingContext>
+        <vm:InventarioViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- buscador -->
+        <Frame Grid.Row="0" BackgroundColor="#0E1E2E"
+               CornerRadius="10" Padding="12,8"
+               HasShadow="False" BorderColor="#1A3048"
+               Margin="16,12,16,0">
+            <Grid ColumnDefinitions="Auto,*">
+                <Label Text="🔍" VerticalOptions="Center" Margin="0,0,8,0"/>
+                <SearchBar Grid.Column="1"
+                           Text="{Binding Busqueda}"
+                           Placeholder="Buscar por nombre o código..."
+                           PlaceholderColor="#2A4560"
+                           TextColor="#C8DFF0"
+                           BackgroundColor="Transparent"
+                           CancelButtonColor="#3EC4FF"/>
+            </Grid>
+        </Frame>
+
+        <!-- filtros chips -->
+        <ScrollView Grid.Row="1" Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never"
+                    Margin="12,8,12,0">
+            <HorizontalStackLayout Spacing="8" Padding="4,0">
+                <Button Text="Todos"
+                        Command="{Binding FiltrarCommand}"
+                        CommandParameter="Todos"
+                        BackgroundColor="#0F3D5A" TextColor="#3EC4FF"
+                        CornerRadius="20" FontSize="12"
+                        Padding="14,6"/>
+                <Button Text="Disponible"
+                        Command="{Binding FiltrarCommand}"
+                        CommandParameter="Disponible"
+                        BackgroundColor="#0E1E2E" TextColor="#6A8DA8"
+                        BorderColor="#1A3048" BorderWidth="0.5"
+                        CornerRadius="20" FontSize="12"
+                        Padding="14,6"/>
+                <Button Text="Stock bajo"
+                        Command="{Binding FiltrarCommand}"
+                        CommandParameter="Stock bajo"
+                        BackgroundColor="#0E1E2E" TextColor="#6A8DA8"
+                        BorderColor="#1A3048" BorderWidth="0.5"
+                        CornerRadius="20" FontSize="12"
+                        Padding="14,6"/>
+                <Button Text="Agotado"
+                        Command="{Binding FiltrarCommand}"
+                        CommandParameter="Agotado"
+                        BackgroundColor="#0E1E2E" TextColor="#6A8DA8"
+                        BorderColor="#1A3048" BorderWidth="0.5"
+                        CornerRadius="20" FontSize="12"
+                        Padding="14,6"/>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- lista de productos -->
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding ProductosFiltrados}"
+                        Margin="16,8,16,0"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Producto">
+                    <Frame BackgroundColor="#0E1E2E"
+                           CornerRadius="12" Padding="0"
+                           HasShadow="False" BorderColor="#1A3048"
+                           Margin="0,0,0,10">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:InventarioViewModel}}, Path=VerDetalleCommand}"
+                                CommandParameter="{Binding .}"/>
+                        </Frame.GestureRecognizers>
+                        <Grid ColumnDefinitions="4,*">
+                            <!-- barra de estado -->
+                            <BoxView Grid.Column="0"
+                                     Color="{Binding ColorEstado}"
+                                     WidthRequest="4" CornerRadius="2,0,0,2"/>
+                            <!-- contenido -->
+                            <Grid Grid.Column="1" Padding="14,12" RowDefinitions="Auto,Auto">
+                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding Nombre}"
+                                               FontSize="14" FontAttributes="Bold"
+                                               TextColor="#C8DFF0"/>
+                                        <Label Text="{Binding Codigo, StringFormat='#{0}'}"
+                                               FontSize="11" TextColor="#2A4560"/>
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1"
+                                           Text="{Binding Precio, StringFormat='${0:N0}'}"
+                                           FontSize="15" FontAttributes="Bold"
+                                           TextColor="#3EC4FF"
+                                           VerticalOptions="Start"/>
+                                </Grid>
+                                <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="0,8,0,0">
+                                    <Frame Grid.Column="0"
+                                           BackgroundColor="#0A2E40"
+                                           CornerRadius="6" Padding="6,3"
+                                           HasShadow="False" BorderColor="Transparent">
+                                        <Label Text="{Binding EstadoStock}"
+                                               FontSize="11" TextColor="{Binding ColorEstado}"/>
+                                    </Frame>
+                                    <Label Grid.Column="1"
+                                           Text="{Binding Stock, StringFormat='{0} unidades'}"
+                                           FontSize="11" TextColor="#4A7090"
+                                           VerticalOptions="Center" Margin="8,0,0,0"/>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

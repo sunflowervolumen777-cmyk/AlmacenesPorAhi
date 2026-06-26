@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:AlmacenesPorAhi.Views"
+       x:Class="AlmacenesPorAhi.AppShell"
+       Shell.NavBarIsVisible="True"
+       Shell.TabBarBackgroundColor="#0A0E1A"
+       Shell.TabBarForegroundColor="#00C896"
+       Shell.TabBarUnselectedColor="#5A6480"
+       Shell.BackgroundColor="#0A0E1A"
+       Shell.TitleColor="#E8EBF0">
+
+    <!-- Página de Login (sin tabs) -->
+    <ShellContent Route="LoginPage"
+                  ContentTemplate="{DataTemplate views:LoginPage}"
+                  Shell.TabBarIsVisible="False"
+                  Shell.NavBarIsVisible="False"/>
+
+    <!-- App principal con tabs (sin íconos para evitar error de archivos faltantes) -->
+    <TabBar Route="MainPage">
+        <ShellContent Title="Inventario"
+                      Route="InventarioPage"
+                      ContentTemplate="{DataTemplate views:InventarioPage}"/>
+        <ShellContent Title="Devoluciones"
+                      Route="DevolucionesPage"
+                      ContentTemplate="{DataTemplate views:DevolucionesPage}"/>
+    </TabBar>
+
+</Shell>
